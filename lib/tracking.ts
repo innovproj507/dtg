@@ -4,7 +4,7 @@
  * Después de cambiarlos hay que volver a compilar (npm run build).
  */
 export const TRACKING = {
-  ga4: "G-0YCSGP8NKL", // Google Analytics 4: "G-XXXXXXXXXX"
+  ga4: "G-PM965XJYSP", // Google Analytics 4: "G-XXXXXXXXXX"
   googleAds: "", // Google Ads: "AW-XXXXXXXXXX"
   metaPixel: "", // Meta (Facebook/Instagram) Pixel: solo dígitos
 };
