@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { SERVICIOS } from "@/lib/servicios";
 
 const SITE_HOST = "bordadosdtg.com";
 
@@ -20,18 +19,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(`https://${SITE_HOST}${pathname}${search}`, 308);
   }
 
-  // 2) /servicios/<slug> inexistente: 404 real. Con cacheComponents, notFound() dentro de la página
-  //    llegaría con estado 200 (soft 404); aquí se decide antes de renderizar.
-  const m = pathname.match(/^\/servicios\/([^/]+)\/?$/);
-  if (m && !SERVICIOS.some((s) => s.slug === m[1])) {
-    // protocol http: igual que en mantenimiento (ver abajo), para que la reescritura sea interna.
-    const destino = request.nextUrl.clone();
-    destino.pathname = "/_no-existe";
-    destino.protocol = "http:";
-    return NextResponse.rewrite(destino, { status: 404 });
-  }
-
-  // 3) Modo mantenimiento
+  // 2) Modo mantenimiento
   if (process.env.MAINTENANCE_MODE !== "true") return NextResponse.next();
 
   if (ALLOWED.some((p) => pathname === p || pathname.startsWith(p + "/"))) {

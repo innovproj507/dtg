@@ -1,24 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { CONTACT, waLink } from "@/lib/contact";
 import { SITE } from "@/lib/site";
-import { SERVICIOS, getServicio } from "@/lib/servicios";
+import { getServicio } from "@/lib/servicios";
 
 const TEAL = "#199cb5";
 const DEEP = "#0f5f73";
 const GOLD = "#d4a03c";
 const INK = "#0f1e2b";
 
-export function generateStaticParams() {
-  return SERVICIOS.map((s) => ({ slug: s.slug }));
-}
-
-export async function generateMetadata({ params }: PageProps<"/servicios/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const s = getServicio(slug);
-  if (!s) return {};
+/** Metadatos de cada página de servicio (app/servicios/<slug>/page.tsx). */
+export function metadataServicio(slug: string): Metadata {
+  const s = getServicio(slug)!;
   const url = `/servicios/${s.slug}`;
   return {
     title: s.titulo,
@@ -37,10 +31,8 @@ export async function generateMetadata({ params }: PageProps<"/servicios/[slug]"
   };
 }
 
-export default async function ServicioPage({ params }: PageProps<"/servicios/[slug]">) {
-  const { slug } = await params;
-  const s = getServicio(slug);
-  if (!s) notFound();
+export default function PaginaServicio({ slug }: { slug: string }) {
+  const s = getServicio(slug)!;
 
   const url = `${SITE.url}/servicios/${s.slug}`;
   const jsonLd = {

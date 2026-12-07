@@ -1,5 +1,5 @@
 /**
- * Contenido de las páginas de servicio (/servicios/[slug]).
+ * Contenido de las páginas de servicio (app/servicios/<slug>).
  * Sin precios, plazos ni mínimos: no están confirmados; cada página remite a la cotización.
  */
 export type Servicio = {
