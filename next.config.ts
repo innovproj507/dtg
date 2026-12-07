@@ -2,20 +2,26 @@ import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
 
+// Hosts de Google (Analytics/Ads) y Meta Pixel. Solo se usan si la persona acepta las cookies.
+const google =
+  "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.google.com https://www.google.com.pa";
+const meta = "https://connect.facebook.net https://www.facebook.com";
+
 // CSP: Next inyecta scripts en línea para hidratar, por eso 'unsafe-inline'.
 // En desarrollo se permite 'unsafe-eval' (lo necesita el recargador de Next).
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://static.cloudflareinsights.com`,
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: ${google} ${meta}`,
   "media-src 'self'",
   "font-src 'self' data:",
-  "connect-src 'self' https://cloudflareinsights.com",
+  `connect-src 'self' https://cloudflareinsights.com ${google} ${meta}`,
+  "frame-src https://td.doubleclick.net https://www.googletagmanager.com https://www.facebook.com",
   "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  "form-action 'self' https://www.facebook.com",
   "frame-ancestors 'none'",
   ...(isProd ? ["upgrade-insecure-requests"] : []),
 ].join("; ");

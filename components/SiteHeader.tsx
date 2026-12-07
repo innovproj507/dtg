@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CONTACT, waLink } from "@/lib/contact";
+import { registrar } from "@/lib/tracking";
 
 const TEAL = "#199cb5";
 const DEEP = "#0f5f73"; // turquesa profundo: botones y textos sobre fondos claros
@@ -305,6 +306,7 @@ export default function SiteHeader() {
     e.preventDefault();
     const texto = consulta.trim();
     if (!texto) return campo.current?.focus();
+    registrar("whatsapp");
     window.open(waLink(`Hola, quiero cotizar: ${texto.slice(0, 200)}`), "_blank", "noopener,noreferrer");
     setConsulta("");
   }

@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { SERVICIOS } from "@/lib/servicios";
 
 const SITE_HOST = "bordadosdtg.com";
 
 // Modo mantenimiento: con MAINTENANCE_MODE=true toda la web muestra /mantenimiento.
 // /enlaces sigue activa para la bio de Instagram.
-const ALLOWED = ["/mantenimiento", "/enlaces"];
+const ALLOWED = ["/mantenimiento", "/enlaces", "/privacidad"];
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -19,7 +20,14 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(`https://${SITE_HOST}${pathname}${search}`, 308);
   }
 
-  // 2) Modo mantenimiento
+  // 2) /servicios/<slug> inexistente: 404 real. Con cacheComponents, notFound() dentro de la página
+  //    llegaría con estado 200 (soft 404); aquí se decide antes de renderizar.
+  const m = pathname.match(/^\/servicios\/([^/]+)\/?$/);
+  if (m && !SERVICIOS.some((s) => s.slug === m[1])) {
+    return NextResponse.rewrite(new URL("/_no-existe", request.url), { status: 404 });
+  }
+
+  // 3) Modo mantenimiento
   if (process.env.MAINTENANCE_MODE !== "true") return NextResponse.next();
 
   if (ALLOWED.some((p) => pathname === p || pathname.startsWith(p + "/"))) {

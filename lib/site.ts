@@ -7,7 +7,7 @@ export const SITE = {
   legalName: "Bordados DTG, S. A.",
   title: "Bordados e Impresión DTF en Panamá | DTG Bordados",
   description:
-    "Bordados profesionales e impresión digital DTF en Panamá: logos, uniformes, gorras y nombres personalizados. Producción por lotes y una historia familiar desde 1946. Cotiza por WhatsApp.",
+    "Bordados e impresión digital DTF en Panamá: logos, uniformes, gorras y nombres personalizados, por lotes. Historia familiar desde 1946. Cotiza por WhatsApp.",
   founded: "2001",
   ogImage: "/og.jpg",
 };
@@ -58,7 +58,10 @@ export function jsonLd() {
         ...(CONTACT.phone && { telephone: `+${CONTACT.phone.replace(/\D/g, "")}` }),
         ...(address && { address }),
         ...(CONTACT.mapsUrl && { hasMap: CONTACT.mapsUrl }),
-        ...(CONTACT.instagram && { sameAs: [`https://www.instagram.com/${CONTACT.instagram}`] }),
+        sameAs: [
+          CONTACT.instagram && `https://www.instagram.com/${CONTACT.instagram}`,
+          CONTACT.facebook && `https://www.facebook.com/${CONTACT.facebook}`,
+        ].filter(Boolean),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Servicios de bordado",

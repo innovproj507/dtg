@@ -5,6 +5,8 @@ import { useState } from "react";
 import { CONTACT, waLink } from "@/lib/contact";
 import SiteHeader from "@/components/SiteHeader";
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { registrar } from "@/lib/tracking";
 
 
 
@@ -18,6 +20,8 @@ const SERVICES = [
   ["Producción por lotes", "Control de color y calidad pieza por pieza, con entregas programadas.", "/media/zsk.jpg"],
   ["Digitalización de arte", "Convertimos tu logo en un mapa de puntadas optimizado para el mejor resultado.", "/media/digitalizacion.jpg"],
 ];
+// Página de detalle de cada servicio (mismo orden que SERVICES)
+const SERVICE_PAGES = ["bordado-de-gorras", "uniformes-bordados", "uniformes-bordados", "digitalizacion-de-logos"];
 const STEPS = [
   ["Digitalizamos", "Convertimos tu logo en un mapa de puntadas."],
   ["Prueba de hilo", "Ajustamos densidad, colores y ángulos de satín."],
@@ -81,6 +85,7 @@ export default function Home() {
       if (!res.ok || !cuerpo.ok) throw new Error(cuerpo.error || "No pudimos enviar tu solicitud.");
       formulario.reset();
       setEstado("ok");
+      registrar("formulario");
     } catch (err) {
       setErrorEnvio(err instanceof Error ? err.message : "No pudimos enviar tu solicitud.");
       setMensajeWa(resumenWa);
@@ -115,7 +120,8 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-[#0a1420]/55 md:hidden" />
         <div className={`${wrap} relative flex min-h-[560px] items-center py-16 md:min-h-[680px] md:py-24`}>
-          <motion.div {...reveal} className="max-w-xl text-white">
+          {/* initial={false}: el hero se pinta ya visible (mejor LCP y texto legible para buscadores) */}
+          <motion.div {...reveal} initial={false} className="max-w-xl text-white">
             <span
               className="inline-block rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] backdrop-blur"
               style={{ color: "#7fd6e6" }}
@@ -123,6 +129,7 @@ export default function Home() {
               Bordados profesionales en Panamá
             </span>
             <h1 className="mt-6 text-5xl font-black leading-[0.98] tracking-tight md:text-7xl">
+              <span className="sr-only">Bordados e impresión DTF en Panamá: </span>
               Tu marca,
               <br />
               <span style={{ color: "#4fc3d9" }}>puntada</span> a <span style={{ color: GOLD }}>puntada.</span>
@@ -412,6 +419,9 @@ export default function Home() {
                 <div className="p-6">
                   <h3 className="text-lg font-bold">{t}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{d}</p>
+                  <Link href={`/servicios/${SERVICE_PAGES[i]}`} className="mt-3 inline-block text-sm font-bold hover:underline" style={{ color: "#0f5f73" }}>
+                    Ver más →
+                  </Link>
                 </div>
               </motion.div>
             ))}
@@ -446,6 +456,9 @@ export default function Home() {
                 Diseños a todo color, con degradados y detalles finos, sobre textiles de algodón y poliéster. Complementa
                 el bordado cuando tu diseño necesita más color o más detalle.
               </p>
+              <Link href="/servicios/impresion-dtf" className="mt-4 block w-fit text-sm font-bold hover:underline" style={{ color: "#0f5f73" }}>
+                Más sobre la impresión DTF →
+              </Link>
               <a
                 href={waLink("Hola, quiero cotizar una impresión digital DTF")}
                 target="_blank"
@@ -738,11 +751,18 @@ export default function Home() {
                 Instagram @{CONTACT.instagram}
               </a>
             )}
+            {CONTACT.facebook && (
+              <a href={`https://www.facebook.com/${CONTACT.facebook}`} target="_blank" rel="noopener noreferrer" className="block hover:text-[#199cb5]">
+                Facebook
+              </a>
+            )}
           </address>
           <p className="text-center text-sm text-slate-500 md:text-right">
             © Bordados DTG, S. A.
             <br />
             El arte del bordado, una historia de familia
+            <br />
+            <Link href="/privacidad" className="underline hover:text-[#199cb5]">Política de privacidad</Link>
           </p>
         </div>
       </footer>
