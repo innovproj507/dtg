@@ -24,7 +24,11 @@ export function proxy(request: NextRequest) {
   //    llegaría con estado 200 (soft 404); aquí se decide antes de renderizar.
   const m = pathname.match(/^\/servicios\/([^/]+)\/?$/);
   if (m && !SERVICIOS.some((s) => s.slug === m[1])) {
-    return NextResponse.rewrite(new URL("/_no-existe", request.url), { status: 404 });
+    // protocol http: igual que en mantenimiento (ver abajo), para que la reescritura sea interna.
+    const destino = request.nextUrl.clone();
+    destino.pathname = "/_no-existe";
+    destino.protocol = "http:";
+    return NextResponse.rewrite(destino, { status: 404 });
   }
 
   // 3) Modo mantenimiento
