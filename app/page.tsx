@@ -21,7 +21,13 @@ const SERVICES = [
   ["Digitalización de arte", "Convertimos tu logo en un mapa de puntadas optimizado para el mejor resultado.", "/media/digitalizacion.jpg"],
 ];
 // Página de detalle de cada servicio (mismo orden que SERVICES)
-const SERVICE_PAGES = ["bordado-de-gorras", "uniformes-bordados", "uniformes-bordados", "digitalizacion-de-logos"];
+// [slug, texto del enlace]: cada texto es distinto para que describa su destino.
+const SERVICE_PAGES = [
+  ["bordado-de-gorras", "Ver bordado de gorras"],
+  ["uniformes-bordados", "Ver uniformes con nombre"],
+  ["uniformes-bordados", "Ver uniformes por lotes"],
+  ["digitalizacion-de-logos", "Ver digitalización de logos"],
+];
 const STEPS = [
   ["Digitalizamos", "Convertimos tu logo en un mapa de puntadas."],
   ["Prueba de hilo", "Ajustamos densidad, colores y ángulos de satín."],
@@ -109,8 +115,7 @@ export default function Home() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/media/banner-historia.jpg"
-          alt=""
-          aria-hidden
+          alt="Bordados DTG: bordado profesional en Panamá"
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover object-[75%_center] md:object-center"
         />
@@ -419,8 +424,8 @@ export default function Home() {
                 <div className="p-6">
                   <h3 className="text-lg font-bold">{t}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{d}</p>
-                  <Link href={`/servicios/${SERVICE_PAGES[i]}`} className="mt-3 inline-block text-sm font-bold hover:underline" style={{ color: "#0f5f73" }}>
-                    Ver más →
+                  <Link href={`/servicios/${SERVICE_PAGES[i][0]}`} className="mt-3 inline-block text-sm font-bold hover:underline" style={{ color: "#0f5f73" }}>
+                    {SERVICE_PAGES[i][1]} →
                   </Link>
                 </div>
               </motion.div>
@@ -476,7 +481,7 @@ export default function Home() {
       {/* PROCESO */}
       <section id="proceso" className="relative overflow-hidden py-20 md:py-28" style={{ background: INK }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/foto6.jpg" alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+        <img src="/media/foto6.jpg" alt="Agujas de una máquina bordadora durante el proceso de bordado" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-25" />
         <div className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${INK} 25%, ${INK}99 100%)` }} />
         <div className={`${wrap} relative`}>
           <motion.div {...reveal} className="max-w-2xl text-white">
